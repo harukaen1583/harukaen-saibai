@@ -27,7 +27,6 @@ label b.hn{font-size:1.12em}
 :root{--h0:#6d28d9;--h2:#0f766e;--h3:#92400e}
 .hc0{color:var(--h0)}.hc2{color:var(--h2)}.hc3{color:var(--h3)}
 [data-house="0番"],[data-gh="0番"]{color:var(--h0)!important}[data-house="2番"],[data-gh="2番"]{color:var(--h2)!important}[data-house="3番"],[data-gh="3番"]{color:var(--h3)!important}
-.tabs button.on[data-house],.tabs button.on[data-gh]{color:#fff!important}
 [data-house="0番"].on,[data-gh="0番"].on{background:var(--h0)!important;border-color:var(--h0)!important}
 [data-house="2番"].on,[data-gh="2番"].on{background:var(--h2)!important;border-color:var(--h2)!important}
 [data-house="3番"].on,[data-gh="3番"].on{background:var(--h3)!important;border-color:var(--h3)!important}
@@ -96,11 +95,11 @@ input.off{background:#b42318;color:#fff;border-color:#b42318;font-size:15px;font
 input.off::placeholder{color:#fff;opacity:1}
 .drow input.off{padding:6px 1px;font-size:14px;text-align:center}
 .fbtn{font:inherit;font-size:13px;font-weight:700;padding:4px 2px;border:2px solid #b42318;border-radius:9px;background:#fff;color:#b42318;line-height:1.2}
-/* 夕方のハウス選び：タブの下に固定して、下までスクロールしても見える */
-#houseTabs{display:flex;gap:6px;padding:6px 9px;background:#fff;border-top:1px solid #e2e8e3}
-#houseTabs button{flex:1;min-height:42px;padding:2px;background:#fff;border:1px solid #aab8ad;border-radius:9px;font-size:18px;font-weight:700;line-height:1.1}
-#houseTabs button.on{color:#fff!important;font-size:21px}
-#houseTabs small{display:block;font-size:11px;font-weight:700}
+/* ハウス選び（夕方・記録）：タブの下に固定して、下までスクロールしても見える */
+.htabs{display:flex;gap:6px;padding:6px 9px;background:#fff;border-top:1px solid #e2e8e3}
+.htabs button{flex:1;min-height:42px;padding:2px;background:#fff;border:1px solid #aab8ad;border-radius:9px;font-size:18px;font-weight:700;line-height:1.1}
+.htabs button.on{color:#fff!important;font-size:21px}
+.htabs small{display:block;font-size:11px;font-weight:700}
 #barLoad{margin-left:auto;font-size:13px;font-weight:600}
 body.tab-evening h1{display:none}
 .fbtn.on{background:#b42318;color:#fff}
@@ -115,10 +114,15 @@ body.tab-evening h1{display:none}
     <button type="button" role="tab" data-tab="evening">夕方</button>
     <button type="button" role="tab" data-tab="records">記録・グラフ</button>
   </div>
-  <div id="houseTabs" style="display:none">
+  <div id="houseTabs" class="htabs" style="display:none">
     <button type="button" data-house="0番" class="on">0番</button>
     <button type="button" data-house="2番">2番</button>
     <button type="button" data-house="3番">3番</button>
+  </div>
+  <div id="gHouseTabs" class="htabs" style="display:none">
+    <button type="button" data-gh="0番" class="on">0番</button>
+    <button type="button" data-gh="2番">2番</button>
+    <button type="button" data-gh="3番">3番</button>
   </div>
 </div>
 <h1>春香園 栽培管理</h1>
@@ -204,16 +208,6 @@ body.tab-evening h1{display:none}
 </section>
 
 <section data-tab="records" hidden>
-<div class="card">
-  <h2>ハウス</h2>
-  <div class="note">選んだハウスのグラフと最近の記録を表示します。</div>
-  <div class="tabs" id="gHouseTabs">
-    <button type="button" data-gh="0番" class="on">0番</button>
-    <button type="button" data-gh="2番">2番</button>
-    <button type="button" data-gh="3番">3番</button>
-  </div>
-</div>
-
 <div class="card">
   <h2 id="chartTitle">0番のグラフ</h2>
   <div class="grouplabel">グラフに出す項目</div>
@@ -312,7 +306,10 @@ function api(action, data) {
 }
 
 // ---- タブ（朝・夕方・記録） ----
-function syncTop() { $('houseTabs').style.display = tab === 'evening' && $('app').style.display !== 'none' ? '' : 'none'; }
+function syncTop() {
+  var open = $('app').style.display !== 'none';
+  $('houseTabs').style.display = open && tab === 'evening' ? '' : 'none'; $('gHouseTabs').style.display = open && tab === 'records' ? '' : 'none';
+}
 function showTab(t) {
   tab = t; syncTop();
   document.body.className = 'tab-' + t;
