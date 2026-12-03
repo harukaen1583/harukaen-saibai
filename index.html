@@ -21,7 +21,7 @@ body.tab-records{--accent:#286344;--soft:#edf5ed}
 body{margin:0 auto;padding:0 14px 14px;max-width:920px;background:#f4f7f3}
 h1{font-size:22px;margin:10px 0 4px}h2{font-size:20px;margin:0 0 8px;color:var(--accent)}
 .card{background:#fff;padding:16px;border-radius:15px;margin:12px 0;box-shadow:0 2px 8px #0000000c;border-top:5px solid var(--accent)}
-label{display:block;font-weight:650;margin:14px 0 6px}
+label{display:block;font-weight:650;margin:10px 0 4px}
 label b.hn{font-size:1.12em}
 /* ハウスの色（時間帯のタブの色と重ならない色）：0番＝紫、2番＝青緑、3番＝茶 */
 :root{--h0:#6d28d9;--h2:#0f766e;--h3:#92400e}
@@ -31,7 +31,8 @@ label b.hn{font-size:1.12em}
 [data-house="0番"].on,[data-gh="0番"].on{background:var(--h0)!important;border-color:var(--h0)!important}
 [data-house="2番"].on,[data-gh="2番"].on{background:var(--h2)!important;border-color:var(--h2)!important}
 [data-house="3番"].on,[data-gh="3番"].on{background:var(--h3)!important;border-color:var(--h3)!important}
-input,select{font:inherit;font-size:19px;padding:12px;width:100%;min-height:48px;border:1px solid #aab8ad;border-radius:9px;background:#fff;color:#24332a}
+html{scroll-padding-top:150px}
+input,select{font:inherit;font-size:17px;padding:6px 10px;width:100%;min-height:39px;border:1px solid #aab8ad;border-radius:9px;background:#fff;color:#24332a}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tabs{display:flex;gap:8px;margin:12px 0}
 .tabs button{flex:1;padding:13px 4px;background:#fff;color:#264332;border:1px solid #aab8ad;border-radius:10px;font-size:18px;font-weight:700}
@@ -62,11 +63,11 @@ th,td{padding:8px 5px;border-bottom:1px solid #e2e8e3;text-align:left;white-spac
 .more{width:100%;padding:12px;font-size:17px;font-weight:700;border:1px solid var(--accent);border-radius:10px;background:#fff;color:var(--accent);margin-top:10px}
 /* 上に固定：記録日の帯とタブ */
 #top{position:sticky;top:0;z-index:20;margin:0 -14px;box-shadow:0 2px 6px #00000026}
-#dateBar{padding:9px 14px;background:var(--accent);color:#fff;font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer}
+#dateBar{padding:6px 14px;background:var(--accent);color:#fff;font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer}
 #dateBar b{font-size:21px}
 #barWarn{background:#fde68a;color:#7a2e0e;font-size:14px;font-weight:700;padding:2px 8px;border-radius:6px}
 #mainTabs{display:flex;background:#fff}
-#mainTabs button{flex:1;padding:12px 2px;font-size:17px;font-weight:700;border:0;border-bottom:4px solid transparent;background:#fff;color:#5b6a60}
+#mainTabs button{flex:1;padding:9px 2px 7px;font-size:17px;font-weight:700;border:0;border-bottom:4px solid transparent;background:#fff;color:#5b6a60}
 #mainTabs button[data-tab=morning]{--c:#b4530a}#mainTabs button[data-tab=evening]{--c:#1d4f91}#mainTabs button[data-tab=records]{--c:#286344}
 #mainTabs button.on{color:var(--c);border-bottom-color:var(--c);background:#fafafa}
 /* 朝の入力：3ハウス分の表 */
@@ -74,27 +75,50 @@ th,td{padding:8px 5px;border-bottom:1px solid #e2e8e3;text-align:left;white-spac
 .mt th,.mt td{padding:5px 3px;white-space:normal;border-bottom:0;vertical-align:middle}
 .mt thead th{text-align:center;font-size:17px}
 .mt th:first-child{width:88px;font-size:14px;line-height:1.3}
-.mt input{font-size:18px;padding:8px 6px;min-height:46px;text-align:center}
+.mt input{font-size:17px;padding:6px;min-height:39px;text-align:center}
 .mt .sub{display:block;font-weight:400;color:#5b6a60;font-size:12px}
 .mt .pv td{text-align:center;font-size:16px;color:#5b6a60;padding-top:10px}
 .fuelline{display:grid;grid-template-columns:88px 1fr 1fr 1fr;gap:3px;font-size:15px;text-align:center;padding:4px 0}
 .fuelline span:first-child{text-align:left;font-weight:650;font-size:14px}
 .fuelline .warn{color:#b42318;font-weight:700}
-/* 排液量・何日分・F を1行に */
-.drow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:stretch}
-.drow input{text-align:center}
-.fbtn{font:inherit;font-size:15px;font-weight:700;padding:0 10px;border:2px solid #b42318;border-radius:9px;background:#fff;color:#b42318;line-height:1.2}
+/* 夕方の入力：左に給液、右に排液 */
+.io{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.pane{border-radius:11px;padding:8px 10px 11px}
+.pane.in{background:#e6f1fb}.pane.out{background:#f6ecdc}.pane.fert{background:#f1f4f1;margin-top:10px}
+.pane h3{margin:0;font-size:17px;line-height:1.3}.pane h3 b{font-size:1.2em}
+.pane h3 span{margin-left:6px;font-size:12px;font-weight:600;color:#5b6a60;white-space:nowrap}
+.pane label{font-size:14px;margin:8px 0 3px}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:5px}
+.drow select{padding:6px 2px 6px 6px;font-size:16px}
+.dbtns{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:0 8px}
+input.off{background:#b42318;color:#fff;border-color:#b42318;font-size:15px;font-weight:700;opacity:1}
+input.off::placeholder{color:#fff;opacity:1}
+.drow input.off{padding:6px 1px;font-size:14px;text-align:center}
+.fbtn{font:inherit;font-size:13px;font-weight:700;padding:4px 2px;border:2px solid #b42318;border-radius:9px;background:#fff;color:#b42318;line-height:1.2}
+/* 夕方のハウス選び：タブの下に固定して、下までスクロールしても見える */
+#houseTabs{display:flex;gap:6px;padding:6px 9px;background:#fff;border-top:1px solid #e2e8e3}
+#houseTabs button{flex:1;min-height:42px;padding:2px;background:#fff;border:1px solid #aab8ad;border-radius:9px;font-size:18px;font-weight:700;line-height:1.1}
+#houseTabs button.on{color:#fff!important;font-size:21px}
+#houseTabs small{display:block;font-size:11px;font-weight:700}
+#barLoad{margin-left:auto;font-size:13px;font-weight:600}
+body.tab-evening h1{display:none}
 .fbtn.on{background:#b42318;color:#fff}
-@media(max-width:520px){body{padding:0 9px 9px}#top{margin:0 -9px}#dateBar{padding:9px}.card{padding:12px}.row{gap:8px}.checks{grid-template-columns:1fr 1fr}.fuelline{grid-template-columns:76px 1fr 1fr 1fr}.mt th:first-child{width:76px}.fbtn{font-size:14px;padding:0 7px}}
+@media(max-width:520px){body{padding:0 9px 9px}#top{margin:0 -9px}#dateBar{padding:6px 9px}.card{padding:12px}.row{gap:8px}.checks{grid-template-columns:1fr 1fr}.fuelline{grid-template-columns:76px 1fr 1fr 1fr}.mt th:first-child{width:76px}.pane{padding:8px 8px 10px}}
 </style>
 </head>
 <body class="tab-morning">
 <div id="top">
-  <div id="dateBar" role="button" aria-label="記録日を変える"><span>記録日</span><b id="barDate">―</b><span id="barWarn" style="display:none">今日ではありません</span></div>
+  <div id="dateBar" role="button" aria-label="記録日を変える"><span>記録日</span><b id="barDate">―</b><span id="barWarn" style="display:none">今日ではありません</span><span id="barLoad" style="display:none">読み込み中…</span></div>
   <div id="mainTabs" role="tablist" style="display:none">
     <button type="button" role="tab" data-tab="morning">朝</button>
     <button type="button" role="tab" data-tab="evening">夕方</button>
     <button type="button" role="tab" data-tab="records">記録・グラフ</button>
+  </div>
+  <div id="houseTabs" style="display:none">
+    <button type="button" data-house="0番" class="on">0番</button>
+    <button type="button" data-house="2番">2番</button>
+    <button type="button" data-house="3番">3番</button>
   </div>
 </div>
 <h1>春香園 栽培管理</h1>
@@ -129,48 +153,51 @@ th,td{padding:8px 5px;border-bottom:1px solid #e2e8e3;text-align:left;white-spac
 
 <section data-tab="evening" hidden>
 <div class="card">
-  <h2>夕方の入力（ハウス別）</h2>
-  <div class="tabs" id="houseTabs">
-    <button type="button" data-house="0番" class="on">0番</button>
-    <button type="button" data-house="2番">2番</button>
-    <button type="button" data-house="3番">3番</button>
-  </div>
-  <div class="note" id="bedNote">ベッド数：14</div>
-
-  <label for="dilution"><b class="hn">0番</b>の給液の倍率（倍）</label>
-  <input id="dilution" type="number" min="1" step="any" inputmode="decimal" placeholder="空欄なら前回値">
-
-  <div id="volBox">
-    <label for="irrigationVolume"><b class="hn">0番</b>の1日の給液量（L）</label>
-    <input id="irrigationVolume" type="number" min="0" step="any" inputmode="decimal" placeholder="L">
-  </div>
-  <div id="secBox" style="display:none">
-    <label for="irrigationSeconds"><b class="hn">0番</b>の1日の給液時間（秒）</label>
-    <input id="irrigationSeconds" type="number" min="0" step="any" inputmode="decimal" placeholder="秒">
-  </div>
-
-  <label for="drainagePerBed"><b class="hn">0番</b>の1ベッド排液量（L）と日数</label>
-  <div class="drow">
-    <input id="drainagePerBed" type="text" inputmode="decimal" placeholder="L" autocomplete="off">
-    <select id="mergeDays" aria-label="この排液量は何日分か">
-      <option value="1">1日分</option><option value="2">2日分</option><option value="3">3日分</option><option value="4">4日分</option>
-      <option value="5">5日分</option><option value="6">6日分</option><option value="7">7日分</option>
-    </select>
-    <button type="button" class="fbtn" id="fBtn" aria-pressed="false">F<br>上限超過</button>
+  <div class="io">
+    <div class="pane in">
+      <h3><b class="hn">0番</b>の給液<span>入る方</span></h3>
+      <label for="dilution">倍率（倍）</label>
+      <input id="dilution" type="number" min="1" step="any" inputmode="decimal">
+      <div id="volBox">
+        <label for="irrigationVolume">1日の給液量（L）</label>
+        <input id="irrigationVolume" type="number" min="0" step="any" inputmode="decimal" placeholder="L">
+      </div>
+      <div id="secBox" style="display:none">
+        <label for="irrigationSeconds">1日の給液時間（秒）</label>
+        <input id="irrigationSeconds" type="number" min="0" step="any" inputmode="decimal" placeholder="秒">
+      </div>
+      <label for="irrigationEC">給液EC</label>
+      <input id="irrigationEC" type="number" min="0" step="any" inputmode="decimal">
+    </div>
+    <div class="pane out">
+      <h3><b class="hn">0番</b>の排液<span>出る方</span></h3>
+      <label for="drainagePerBed">1ベッド排液量（L）</label>
+      <div class="drow">
+        <input id="drainagePerBed" type="text" inputmode="decimal" placeholder="L" autocomplete="off">
+        <select id="mergeDays" aria-label="この排液量は何日分か">
+          <option value="1">1日分</option><option value="2">2日分</option><option value="3">3日分</option><option value="4">4日分</option>
+          <option value="5">5日分</option><option value="6">6日分</option><option value="7">7日分</option>
+        </select>
+      </div>
+      <div class="dbtns">
+        <button type="button" class="fbtn" id="fBtn" aria-pressed="false">F<br>上限超過</button>
+        <button type="button" class="fbtn" id="forgotBtn" aria-pressed="false">バルブ<br>閉め忘れ</button>
+      </div>
+      <label for="drainageEC">排液EC</label>
+      <input id="drainageEC" type="number" min="0" step="any" inputmode="decimal" placeholder="EC">
+    </div>
   </div>
   <div class="note" id="mergeNote"></div>
-  <div class="note">前の日とまとめて測ったときは「2日分」以上を選びます。前の日の排液ECも同じ値で入ります。</div>
-
-  <div class="row">
-    <div><label for="irrigationEC"><b class="hn">0番</b>の給液EC</label><input id="irrigationEC" type="number" min="0" step="any" inputmode="decimal" placeholder="空欄なら前回値"></div>
-    <div><label for="drainageEC"><b class="hn">0番</b>の排液EC</label><input id="drainageEC" type="number" min="0" step="any" inputmode="decimal" placeholder="EC"></div>
+  <div class="note">倍率・給液ECを空欄にすると、前回値で保存します。前の日とまとめて測ったときは「2日分」以上を選びます。<span id="bedNote"></span></div>
+  <div class="pane fert">
+    <h3><b class="hn">0番</b>の肥料<span>使った日だけ</span></h3>
+    <div class="frow">
+      <label for="fertName">肥料名 1</label><label for="fertAmount">量（g）</label>
+      <input id="fertName" type="text" placeholder="例：カルシウム" autocomplete="off"><input id="fertAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="g">
+      <label for="fertName2">肥料名 2</label><label for="fertAmount2">量（g）</label>
+      <input id="fertName2" type="text" placeholder="2種類使った日だけ" autocomplete="off"><input id="fertAmount2" type="number" min="0" step="any" inputmode="decimal" placeholder="g">
+    </div>
   </div>
-  <div class="note">倍率・給液ECを空欄にすると、同じハウスの前回値で保存します。</div>
-  <div class="row">
-    <div><label for="fertName"><b class="hn">0番</b>の肥料名</label><input id="fertName" type="text" placeholder="例：カルシウム" autocomplete="off"></div>
-    <div><label for="fertAmount"><b class="hn">0番</b>の肥料の量（g）</label><input id="fertAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="g"></div>
-  </div>
-  <div class="note">肥料は、給液に追加した日だけ入力してください。</div>
   <button class="primary" id="saveBtn" type="button">記録を保存</button>
   <div class="status" id="status" role="status" aria-live="polite"></div>
 </div>
@@ -222,7 +249,7 @@ th,td{padding:8px 5px;border-bottom:1px solid #e2e8e3;text-align:left;white-spac
 // 保存先（GAS のウェブアプリのアドレス）
 var API_URL = 'https://script.google.com/macros/s/AKfycbzeya9T_BCQd7g4VvTgHA4iU4ic8uCTYt_S6G0-ohoyNO5gHdPG0D3XwGtKYmLhRoCEIQ/exec';
 var HOUSE_LIST = ['0番', '2番', '3番'];
-var house = '0番', gHouse = '0番', beds = {'0番':14,'2番':11,'3番':11}, records = [], weathers = [], fuels = [], period = 'daily', busy = true, byKey = {}, fuelBy = {}, tab = 'morning';
+var house = '0番', gHouse = '0番', beds = {'0番':14,'2番':11,'3番':11}, records = [], weathers = [], fuels = [], period = 'daily', busy = false, byKey = {}, fuelBy = {}, tab = 'morning';
 var $ = function (id) { return document.getElementById(id); };
 // group が同じ項目は同じ縦軸を使う
 var METRICS = {
@@ -269,7 +296,7 @@ function setStatus(m, err) { statusTo('status', m, err); }
 function getKey() { try { return localStorage.getItem('harukaen_key') || ''; } catch (e) { return memKey; } }
 var memKey = '';
 function setKey(k) { memKey = k; try { if (k) localStorage.setItem('harukaen_key', k); else localStorage.removeItem('harukaen_key'); } catch (e) {} }
-function showKey(msg) { $('app').style.display = 'none'; $('mainTabs').style.display = 'none'; $('keyCard').style.display = ''; statusTo('keyStatus', msg || '', !!msg); }
+function showKey(msg) { dropCache(); $('app').style.display = 'none'; $('mainTabs').style.display = 'none'; syncTop(); $('keyCard').style.display = ''; statusTo('keyStatus', msg || '', !!msg); }
 // 保存先とのやりとり
 function api(action, data) {
   var body = {key: getKey(), action: action, data: data};
@@ -285,8 +312,9 @@ function api(action, data) {
 }
 
 // ---- タブ（朝・夕方・記録） ----
+function syncTop() { $('houseTabs').style.display = tab === 'evening' && $('app').style.display !== 'none' ? '' : 'none'; }
 function showTab(t) {
-  tab = t;
+  tab = t; syncTop();
   document.body.className = 'tab-' + t;
   document.querySelectorAll('section[data-tab]').forEach(function (s) { s.hidden = s.dataset.tab !== t; });
   document.querySelectorAll('#mainTabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === t); b.setAttribute('aria-selected', b.dataset.tab === t); });
@@ -300,7 +328,6 @@ function prevAt(key, dateStr) {
   return p ? p[key] : null;
 }
 function prev(key) { return prevAt(key, $('date').value); }
-function mergeN() { var n = parseInt($('mergeDays').value, 10); return n >= 1 ? n : 1; }
 // まとめて測った排液量を、日数分に割り振る（グラフ・排液率の計算用）
 function derive() {
   byKey = {}; fuelBy = {};
@@ -327,32 +354,59 @@ function renderBar() {
   if (!busy) { $('mSaveBtn').textContent = dl + '　朝の記録を保存'; $('saveBtn').textContent = dl + '　' + house + 'の記録を保存'; }
 }
 
+// ---- 入力途中の内容 ----
+// 自分で入れた欄だけを、ハウスと記録日ごとに覚えておく。読み込みやハウスの切り替えでは書き換えない
+var drafts = {};
+function str(v) { return v === null || v === undefined ? '' : String(v); }
+function touch(key, base, id, v) {
+  var d = drafts[key] = drafts[key] || {};
+  if (v === str(base[id])) delete d[id]; else d[id] = v;
+}
+// 保存できた分だけ消す（保存している間に打ち直した欄は残す）
+function clearSent(key, sent) {
+  var d = drafts[key] || {};
+  Object.keys(sent).forEach(function (id) { if (d[id] === sent[id]) delete d[id]; });
+}
+function merged(base, draft) { var o = {}; [base, draft || {}].forEach(function (s) { Object.keys(s).forEach(function (k) { o[k] = str(s[k]); }); }); return o; }
+// 打っている途中の欄に触らないよう、違うときだけ入れる
+function put(id, v) { if ($(id).value !== v) $(id).value = v; }
+function toNum(s) { s = str(s).trim(); if (!s) return null; var n = Number(s); return isFinite(n) ? n : null; }
+
 // ---- 朝の入力 ----
-var mLoaded = {}, mLoadedWeather = '';
 function prevFuel(h, d) {
   var p = fuels.filter(function (f) { return f.house === h && f.date < d; }).sort(function (a, b) { return b.date.localeCompare(a.date); })[0];
   return p || null;
 }
 function seasonStart(d) { var y = Number(d.slice(0, 4)), m = Number(d.slice(5, 7)); return (m >= 9 ? y : y - 1) + '-09-01'; }
-function renderMorning() {
-  var d = $('date').value, pd = addDays(d, -1);
-  mLoaded = {};
+function morningKey(d) { return 'm|' + d; }
+// 保存済みの朝の内容
+function morningBase(d) {
+  var pd = addDays(d, -1), o = {}, w = weathers.filter(function (x) { return x.date === d; })[0];
+  o.weather = w ? w.weather : '';
   HOUSE_LIST.forEach(function (h, i) {
-    var r0 = byKey[h + '|' + pd], r1 = byKey[h + '|' + d], f = fuelBy[h + '|' + d], pf = prevFuel(h, d);
-    mLoaded[h] = {highTemp: r0 ? r0.highTemp : null, lowTemp: r1 ? r1.lowTemp : null, fuelRemain: f ? f.remain : null, fuelAdd: f ? f.add : null};
-    MROWS.forEach(function (m) { var v = mLoaded[h][m.k]; $('m_' + m.k + '_' + i).value = v === null || v === undefined ? '' : v; });
+    var r0 = byKey[h + '|' + pd], r1 = byKey[h + '|' + d], f = fuelBy[h + '|' + d];
+    o['m_highTemp_' + i] = str(r0 && r0.highTemp); o['m_lowTemp_' + i] = str(r1 && r1.lowTemp);
+    o['m_fuelRemain_' + i] = str(f && f.remain); o['m_fuelAdd_' + i] = str(f && f.add);
+  });
+  return o;
+}
+function renderMorning() {
+  var d = $('date').value;
+  if (!d) return;
+  var v = merged(morningBase(d), drafts[morningKey(d)]);
+  Object.keys(v).forEach(function (id) { put(id, v[id]); });
+  HOUSE_LIST.forEach(function (h, i) {
+    var pf = prevFuel(h, d);
     $('pv_' + i).textContent = pf ? fmt(pf.remain) : '—';
     $('pv_' + i).title = pf ? md(pf.date) + 'の残量' : '';
     $('m_fuelRemain_' + i).placeholder = 'L';
     $('m_highTemp_' + i).placeholder = '℃'; $('m_lowTemp_' + i).placeholder = '℃'; $('m_fuelAdd_' + i).placeholder = '';
   });
-  var w = weathers.filter(function (x) { return x.date === d; })[0];
-  mLoadedWeather = w ? w.weather : '';
-  $('weather').value = mLoadedWeather;
   updateMorning();
 }
 function updateMorning() {
   var d = $('date').value, html = '<span>今回の使用量</span>', any = false;
+  if (!d) return;
   HOUSE_LIST.forEach(function (h, i) {
     var rem = val('m_fuelRemain_' + i), add = val('m_fuelAdd_' + i), pf = prevFuel(h, d), t = '—', warn = false;
     if (rem !== null && pf) { var u = pf.remain - rem + (add || 0); warn = u < 0; t = fmt(u) + ' L' + (warn ? '（確認）' : ''); any = true; }
@@ -370,94 +424,159 @@ function updateMorning() {
 }
 function saveMorning() {
   if (busy) return;
-  var d = $('date').value;
+  var d = $('date').value, key = morningKey(d), bad = '';
   if (!d) return statusTo('mStatus', '記録日を入力してください。', true);
-  var houses = {}, changed = $('weather').value !== mLoadedWeather && $('weather').value !== '', bad = '';
   HOUSE_LIST.forEach(function (h, i) {
-    MROWS.forEach(function (m) {
-      var el = $('m_' + m.k + '_' + i), cur = val('m_' + m.k + '_' + i);
-      if (el.value.trim() !== '' && cur === null || el.validity && el.validity.badInput) bad = h + 'の' + m.label + 'を確認してください。';
-      var old = mLoaded[h][m.k] === undefined ? null : mLoaded[h][m.k];
-      if (cur !== old) { (houses[h] = houses[h] || {})[m.k] = cur; changed = true; }
-    });
-    var rem = val('m_fuelRemain_' + i), add = val('m_fuelAdd_' + i);
-    if (add !== null && rem === null) bad = h + '：給油したときは、給油後の重油残量も入れてください。';
+    MROWS.forEach(function (m) { if ($('m_' + m.k + '_' + i).validity.badInput) bad = h + 'の' + m.label + 'を確認してください。'; });
   });
   if (bad) return statusTo('mStatus', bad, true);
-  if (!changed) return statusTo('mStatus', '変更がないので、保存しませんでした。', false);
-  setBusy(true, 'mSaveBtn'); statusTo('mStatus', '保存しています。');
-  api('saveMorning', {date: d, weather: $('weather').value, houses: houses}).then(function (r) {
-    setBusy(false); statusTo('mStatus', jpDate(d) + '　' + r.message); apply(r.data);
-  }, function (e) { setBusy(false); statusTo('mStatus', '保存できませんでした：' + e.message, true); });
+  var sent = merged({}, drafts[key]);
+  if (!Object.keys(sent).length) return statusTo('mStatus', '変更がないので、保存しませんでした。', false);
+  startSave('mSaveBtn', 'mStatus', function () {
+    var base = morningBase(d), v = merged(base, sent), houses = {}, weather = sent.weather || '', changed = weather !== '' && weather !== base.weather;
+    HOUSE_LIST.forEach(function (h, i) {
+      MROWS.forEach(function (m) {
+        var id = 'm_' + m.k + '_' + i;
+        if (v[id] !== base[id]) { (houses[h] = houses[h] || {})[m.k] = toNum(v[id]); changed = true; }
+      });
+      if (v['m_fuelAdd_' + i] !== '' && v['m_fuelRemain_' + i] === '') throw new Error(h + '：給油したときは、給油後の重油残量も入れてください。');
+    });
+    if (!changed) return {data: null, message: '朝の記録は、もう保存されています。'};
+    return api('saveMorning', {date: d, weather: weather, houses: houses});
+  }, key, sent, d);
 }
 
 // ---- 夕方の入力（ハウス別） ----
-var fBackup = '';
+var FORGOT = '閉め忘れ', backups = {};
+var E_IDS = ['dilution', 'irrigationVolume', 'irrigationSeconds', 'irrigationEC', 'drainagePerBed', 'mergeDays', 'drainageEC', 'fertName', 'fertAmount', 'fertName2', 'fertAmount2'];
+function eveningKey(h, d) { return 'e|' + h + '|' + d; }
+// 保存済みの夕方の内容
+function eveningBase(h, d) {
+  var r = byKey[h + '|' + d] || {}, o = {};
+  E_IDS.forEach(function (id) { o[id] = str(r[id]); });
+  o.drainagePerBed = r.drainageForgot ? FORGOT : r.drainageOverflow ? 'F' : str(r.drainagePerBed);
+  o.mergeDays = r.mergeDays > 1 ? String(r.mergeDays) : '1';
+  return o;
+}
+function curKey() { return eveningKey(house, $('date').value); }
+function touchEvening(id) { touch(curKey(), eveningBase(house, $('date').value), id, $(id).value); markUnsaved(); }
+// 保存していない入力があるハウスに印を付ける
+function markUnsaved() {
+  document.querySelectorAll('[data-house]').forEach(function (b) {
+    var h = b.dataset.house, d = $('date').value, base = eveningBase(h, d), dr = drafts[eveningKey(h, d)] || {};
+    var on = Object.keys(dr).some(function (id) { return dr[id] !== base[id]; });
+    b.innerHTML = h + (on ? '<small>未保存</small>' : '');
+  });
+}
+function drainState() { var s = $('drainagePerBed').value.trim().toUpperCase(); return s === 'F' ? 'F' : s === FORGOT ? FORGOT : ''; }
 function updateEvening() {
-  var tm = house === '3番', raw = $('drainagePerBed').value.trim().toUpperCase(), f = raw === 'F';
-  var ok = raw === '' || f || isFinite(Number(raw));
-  $('drainagePerBed').setCustomValidity(ok ? '' : '排液量は数値、または F ボタンで入れてください。');
-  $('fBtn').classList.toggle('on', f); $('fBtn').setAttribute('aria-pressed', f);
+  var tm = house === '3番', st = drainState(), raw = $('drainagePerBed').value.trim(), forgot = st === FORGOT;
+  $('drainagePerBed').setCustomValidity(raw === '' || st || isFinite(Number(raw)) ? '' : '排液量');
+  $('fBtn').classList.toggle('on', st === 'F'); $('fBtn').setAttribute('aria-pressed', st === 'F');
+  $('forgotBtn').classList.toggle('on', forgot); $('forgotBtn').setAttribute('aria-pressed', forgot);
+  $('drainagePerBed').readOnly = forgot; $('drainagePerBed').classList.toggle('off', forgot);
+  $('mergeDays').disabled = forgot; $('drainageEC').disabled = forgot; $('drainageEC').classList.toggle('off', forgot);
+  $('drainageEC').placeholder = forgot ? FORGOT : 'EC';
   $('volBox').style.display = tm ? 'none' : ''; $('secBox').style.display = tm ? '' : 'none';
 }
+// F・閉め忘れのボタン：押すと入り、もう一度押すと前の数字に戻る
+function toggleDrain(kind) {
+  var key = curKey(), cur = drainState(), b = backups[key];
+  if (!cur) b = backups[key] = {drainagePerBed: $('drainagePerBed').value, mergeDays: $('mergeDays').value, drainageEC: $('drainageEC').value};
+  if (!b) b = backups[key] = {drainagePerBed: '', mergeDays: '1', drainageEC: $('drainageEC').value};
+  // 閉め忘れをやめるときは、消えていた排液ECと日数も戻す
+  if (cur === FORGOT) { $('drainageEC').value = b.drainageEC; $('mergeDays').value = b.mergeDays; }
+  else { b.drainageEC = $('drainageEC').value; b.mergeDays = $('mergeDays').value; }
+  $('drainagePerBed').value = cur === kind ? b.drainagePerBed : kind;
+  if (cur !== kind && kind === FORGOT) { $('drainageEC').value = ''; $('mergeDays').value = '1'; }
+  updateEvening();
+  ['drainagePerBed', 'mergeDays', 'drainageEC'].forEach(touchEvening);
+}
 function renderForm() {
-  var d = $('date').value, r = byKey[house + '|' + d];
-  function set(id, v) { $(id).value = v === null || v === undefined ? '' : v; }
+  var d = $('date').value, r = byKey[house + '|' + d], v = merged(eveningBase(house, d), drafts[eveningKey(house, d)]);
   document.querySelectorAll('b.hn').forEach(function (b) { b.textContent = house; b.className = 'hn ' + hc(house); });
-  set('dilution', r && r.dilution); set('irrigationVolume', r && r.irrigationVolume); set('irrigationSeconds', r && r.irrigationSeconds);
-  set('fertName', r && r.fertName); set('fertAmount', r && r.fertAmount);
-  set('drainagePerBed', r ? (r.drainageOverflow ? 'F' : r.drainagePerBed) : '');
-  set('irrigationEC', r && r.irrigationEC); set('drainageEC', r && r.drainageEC);
-  fBackup = '';
-  $('mergeDays').value = r && r.mergeDays > 1 ? String(r.mergeDays) : '1';
+  E_IDS.forEach(function (id) { put(id, v[id]); });
   $('mergeNote').textContent = r && r.mergedInto ? 'この日の排液量は ' + md(r.mergedInto) + ' にまとめて入力されています。ここでは入力しなくて大丈夫です。' : '';
   var pd = prev('dilution'), pe = prev('irrigationEC');
-  $('dilution').placeholder = pd !== null ? '前回：' + pd + '倍' : '例：500';
-  $('irrigationEC').placeholder = pe !== null ? '前回：' + pe : '空欄なら前回値';
-  $('bedNote').textContent = 'ベッド数：' + beds[house];
+  $('dilution').placeholder = pd !== null ? '前回：' + pd : '倍';
+  $('irrigationEC').placeholder = pe !== null ? '前回：' + pe : 'EC';
+  $('bedNote').textContent = '排液は ' + beds[house] + 'ベッド分で計算します。';
   renderBar();
   updateEvening();
-}
-function setBusy(on, btn) {
-  busy = on;
-  ['mSaveBtn', 'saveBtn'].forEach(function (id) { $(id).disabled = on; });
-  if (on && btn) $(btn).textContent = '保存しています…';
-  if (!on) renderBar();
+  markUnsaved();
 }
 function save() {
   if (busy) return;
-  var d = $('date').value, h = house;
+  var d = $('date').value, h = house, key = eveningKey(h, d);
   if (!d) return setStatus('記録日を入力してください。', true);
-  if (!$('drainagePerBed').checkValidity()) return setStatus('排液量は数値、または F ボタンで入れてください。', true);
-  var nums = ['dilution', h === '3番' ? 'irrigationSeconds' : 'irrigationVolume', 'irrigationEC', 'drainageEC', 'fertAmount'];
-  for (var i = 0; i < nums.length; i++) if ($(nums[i]).validity.badInput) return setStatus($(nums[i]).labels[0].textContent + 'を確認してください。', true);
-  if (mergeN() > 1 && $('drainagePerBed').value.trim() === '') return setStatus('まとめて測った日は、排液量を入れてください。', true);
-  var p = {date: d, house: h, dilution: val('dilution'),
-    irrigationVolume: h === '3番' ? null : val('irrigationVolume'), irrigationSeconds: h === '3番' ? val('irrigationSeconds') : null,
-    fertName: $('fertName').value.trim(), fertAmount: val('fertAmount'), drainagePerBed: $('drainagePerBed').value.trim().toUpperCase(),
-    irrigationEC: val('irrigationEC'), drainageEC: val('drainageEC'), mergeDays: mergeN()};
-  setBusy(true, 'saveBtn'); setStatus('保存しています。');
-  api('saveRecord', p).then(function (r) {
-    setBusy(false); setStatus(jpDate(d) + '　' + r.message); apply(r.data, true);
-  }, function (e) { setBusy(false); setStatus('保存できませんでした：' + e.message, true); });
+  if (!$('drainagePerBed').checkValidity()) return setStatus('排液量は数字で入れるか、F・閉め忘れのボタンを押してください。', true);
+  for (var i = 0; i < E_IDS.length; i++) {
+    var el = $(E_IDS[i]);
+    if (el.validity.badInput) return setStatus(el.labels[0].textContent + 'の数字を確認してください。', true);
+  }
+  var sent = merged({}, drafts[key]);
+  startSave('saveBtn', 'status', function () {
+    var v = merged(eveningBase(h, d), sent), forgot = v.drainagePerBed === FORGOT, n = forgot ? 1 : parseInt(v.mergeDays, 10) || 1;
+    if (n > 1 && v.drainagePerBed.trim() === '') throw new Error('まとめて測った日は、排液量を入れてください。');
+    var fs = [[v.fertName.trim(), toNum(v.fertAmount)], [v.fertName2.trim(), toNum(v.fertAmount2)]];
+    if (fs.some(function (f) { return !f[0] && f[1] !== null; })) throw new Error('肥料の量だけが入っています。肥料名も入れてください。');
+    fs = fs.filter(function (f) { return f[0]; }); while (fs.length < 2) fs.push(['', null]);
+    return api('saveRecord', {date: d, house: h, dilution: toNum(v.dilution),
+      irrigationVolume: h === '3番' ? null : toNum(v.irrigationVolume), irrigationSeconds: h === '3番' ? toNum(v.irrigationSeconds) : null,
+      fertName: fs[0][0], fertAmount: fs[0][1], fertName2: fs[1][0], fertAmount2: fs[1][1],
+      drainagePerBed: v.drainagePerBed.trim().toUpperCase(), irrigationEC: toNum(v.irrigationEC),
+      drainageEC: forgot ? null : toNum(v.drainageEC), mergeDays: n});
+  }, key, sent, d);
 }
 
-// ---- 読み込み ----
-function apply(d, keepMorning) {
-  records = d.records || []; weathers = d.weather || []; fuels = d.fuel || []; beds = d.houses || beds; derive();
-  // 夕方の保存のあとは、朝の欄に入力途中のものがあれば残す
-  if (keepMorning) updateMorning(); else renderMorning();
-  renderForm(); renderHistory(); if (tab === 'records') drawChart();
+// ---- 保存と読み込み ----
+function setBusy(on, btn, text) {
+  busy = on;
+  ['mSaveBtn', 'saveBtn'].forEach(function (id) { $(id).disabled = on; });
+  if (on && btn) $(btn).textContent = text;
+  if (!on) renderBar();
 }
+// 新しい記録を読み込む前に保存を押したときは、読み込みが終わりしだい保存する（前の記録を知らずに上書きしないため）
+function startSave(btn, st, send, key, sent, d) {
+  setBusy(true, btn, fresh ? '保存しています…' : '読み込みが終わりしだい保存します…');
+  statusTo(st, fresh ? '保存しています。' : '新しい記録を読み込んでいます。このままお待ちください。');
+  (fresh ? Promise.resolve() : load()).then(function () {
+    $(btn).textContent = '保存しています…'; statusTo(st, '保存しています。');
+    return send();
+  }).then(function (r) {
+    clearSent(key, sent); setBusy(false); statusTo(st, jpDate(d) + '　' + r.message);
+    if (r.data) apply(r.data); else { renderMorning(); renderForm(); }
+  }).catch(function (e) { setBusy(false); statusTo(st, '保存できませんでした：' + e.message, true); });
+}
+// 前に読み込んだ記録（このスマホに覚えておき、開いたらすぐ出す）
+var CACHE = 'harukaen_saibai_data';
+function readCache() { try { return JSON.parse(localStorage.getItem(CACHE) || 'null'); } catch (e) { return null; } }
+function writeCache(d) { try { localStorage.setItem(CACHE, JSON.stringify(d)); } catch (e) {} }
+function dropCache() { try { localStorage.removeItem(CACHE); } catch (e) {} }
+function apply(d, cached) {
+  if (!cached) writeCache(d);
+  records = d.records || []; weathers = d.weather || []; fuels = d.fuel || []; beds = d.houses || beds; derive();
+  renderMorning(); renderForm(); renderHistory(); if (tab === 'records') drawChart();
+}
+var fresh = false, loading = null;
 function load() {
-  setBusy(true);
-  $('keyCard').style.display = 'none'; $('app').style.display = ''; $('mainTabs').style.display = '';
-  $('historyNote').textContent = '記録を読み込み中です。';
-  return api('load').then(function (r) { setBusy(false); apply(r.data); }, function (e) {
-    setBusy(false);
-    if (!getKey()) return;
-    var m = '記録を読み込めませんでした：' + e.message;
-    $('historyNote').textContent = m; $('chartNote').textContent = m; statusTo('mStatus', m, true); setStatus(m, true);
+  if (loading) return loading;
+  $('barLoad').style.display = '';
+  loading = api('load').then(function (r) {
+    loading = null; fresh = true; $('barLoad').style.display = 'none'; apply(r.data);
+  }, function (e) { loading = null; $('barLoad').style.display = 'none'; throw e; });
+  return loading;
+}
+function start() {
+  $('keyCard').style.display = 'none'; $('app').style.display = ''; $('mainTabs').style.display = ''; syncTop();
+  busy = false; fresh = false;
+  var c = readCache();
+  apply(c || {}, true);
+  if (!c) { $('historyNote').textContent = '記録を読み込み中です。'; $('chartNote').textContent = '記録を読み込んでいます。'; }
+  load().catch(function (e) {
+    if (!getKey() || busy) return;
+    var m = '新しい記録を読み込めませんでした：' + e.message;
+    $('historyNote').textContent = m; statusTo('mStatus', m, true); setStatus(m, true);
   });
 }
 var hLimit = 30;
@@ -472,17 +591,19 @@ function renderHistory() {
       var dr, q;
       if (r.mergedInto) { dr = '→' + esc(md(r.mergedInto)) + 'にまとめ'; q = '—'; }
       else if (r.drainageOverflow) { dr = 'F'; q = '—'; }
+      else if (r.drainageForgot) { dr = '閉め忘れ'; q = '—'; }
       else {
         dr = esc(fmt(r.drainageTotal)) + (r.mergeDays > 1 ? '（' + r.mergeDays + '日分）' : '');
         q = r.effRatio === null || r.effRatio === undefined ? '—' : esc(fmt(r.effRatio)) + '%';
       }
       var gv = tm ? (r.irrigationSeconds == null ? '未入力' : esc(fmt(r.irrigationSeconds)) + '秒') : esc(fmt(r.irrigationVolume));
-      var fe = r.fertName ? esc(r.fertName) + (r.fertAmount == null ? '' : ' ' + esc(fmt(r.fertAmount)) + 'g') : '—';
+      var fe = [[r.fertName, r.fertAmount], [r.fertName2, r.fertAmount2]].filter(function (f) { return f[0]; })
+        .map(function (f) { return esc(f[0]) + (f[1] == null ? '' : ' ' + esc(fmt(f[1])) + 'g'); }).join('、') || '—';
       var tp = (r.highTemp == null ? '—' : esc(fmt(r.highTemp))) + ' / ' + (r.lowTemp == null ? '—' : esc(fmt(r.lowTemp)));
       var fu = fuelBy[r.house + '|' + r.date], fs = fu ? (fu.usage == null ? '残' + esc(fmt(fu.remain)) : esc(fmt(fu.usage)) + 'L') + (fu.add ? '（給油' + esc(fmt(fu.add)) + '）' : '') : '—';
       return '<tr><td>' + esc(md(r.date)) + ' ' + wxIcon(r.date) + '</td><td>' + esc(fmt(r.dilution)) + '</td><td>' + gv +
         '</td><td>' + dr + (tm ? '' : '</td><td>' + q) +
-        '</td><td>' + esc(fmt(r.irrigationEC)) + '</td><td>' + esc(fmt(r.drainageEC)) + '</td><td>' + tp + '</td><td>' + fs + '</td><td>' + fe + '</td></tr>';
+        '</td><td>' + esc(fmt(r.irrigationEC)) + '</td><td>' + (r.drainageForgot ? '閉め忘れ' : esc(fmt(r.drainageEC))) + '</td><td>' + tp + '</td><td>' + fs + '</td><td>' + fe + '</td></tr>';
     }).join('');
   $('moreBtn').style.display = all.length > hLimit ? '' : 'none';
   $('historyNote').textContent = !records.length ? '保存された記録はありません。' : !all.length ? gHouse + 'の記録はまだありません。' :
@@ -510,6 +631,8 @@ function aggregate(k, dates) {
     });
     return {v: iv > 0 ? w / iv : null, f: false};
   }
+  // 閉め忘れの日が入る合計は、実際より少なくなるので出さない（線を切る）
+  if (k === 'drainageTotal' && a.some(function (r) { return r.drainageForgot; })) return {v: null, f: false};
   var v = a.map(function (r) { return k === 'drainageTotal' ? r.effDrain : r[k]; }).filter(function (x) { return x !== null && x !== undefined; });
   if (!v.length) return {v: null, f: false};
   var s = v.reduce(function (x, y) { return x + y; }, 0);
@@ -645,13 +768,15 @@ document.querySelectorAll('#presets button').forEach(function (b) {
   });
 });
 $('drainagePerBed').addEventListener('input', updateEvening);
-$('fBtn').addEventListener('click', function () {
-  var el = $('drainagePerBed'), cur = el.value.trim().toUpperCase();
-  if (cur === 'F') el.value = fBackup; else { fBackup = el.value; el.value = 'F'; }
-  updateEvening();
+E_IDS.forEach(function (id) { ['input', 'change'].forEach(function (ev) { $(id).addEventListener(ev, function () { touchEvening(id); }); }); });
+$('fBtn').addEventListener('click', function () { toggleDrain('F'); });
+$('forgotBtn').addEventListener('click', function () { toggleDrain(FORGOT); });
+function touchMorning(id) { var d = $('date').value; if (d) touch(morningKey(d), morningBase(d), id, $(id).value); }
+['weather'].concat(Array.prototype.map.call(document.querySelectorAll('#mBody input'), function (i) { return i.id; })).forEach(function (id) {
+  ['input', 'change'].forEach(function (ev) { $(id).addEventListener(ev, function () { touchMorning(id); }); });
 });
 HOUSE_LIST.forEach(function (h, i) { ['fuelRemain', 'fuelAdd'].forEach(function (k) { $('m_' + k + '_' + i).addEventListener('input', updateMorning); }); });
-$('date').addEventListener('change', function () { renderMorning(); renderForm(); chartToEnd = true; drawChart(); });
+$('date').addEventListener('change', function () { if (!$('date').value) return renderBar(); setStatus(''); statusTo('mStatus', ''); renderMorning(); renderForm(); chartToEnd = true; drawChart(); });
 $('dateBar').addEventListener('click', function () { showTab('morning'); window.scrollTo({top: 0, behavior: 'smooth'}); setTimeout(function () { $('date').focus(); }, 300); });
 $('mSaveBtn').addEventListener('click', saveMorning);
 $('saveBtn').addEventListener('click', save);
@@ -663,12 +788,12 @@ window.addEventListener('resize', drawChart);
 $('keyBtn').addEventListener('click', function () {
   var k = $('keyInput').value.trim();
   if (!k) return statusTo('keyStatus', '合言葉を入れてください。', true);
-  setKey(k); load();
+  setKey(k); start();
 });
 // 開いた時刻で最初のタブを決める（12時より前は朝、それ以降は夕方）
 showTab(new Date().getHours() < 12 ? 'morning' : 'evening');
 renderBar();
-if (getKey()) load(); else showKey();
+if (getKey()) start(); else showKey();
 </script>
 </body>
 </html>
